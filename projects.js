@@ -9,7 +9,7 @@ const me = {
   github: "https://github.com/nps225",
   // Anything left empty here simply doesn't show on the page.
   email: "",
-  linkedin: "",
+  linkedin: "https://www.linkedin.com/in/nikhil-sheth-06a872158/",
   parks: ["Zion", "Bryce Canyon", "Arches", "Canyonlands", "Yosemite", "Crater Lake", "Lassen", "Kings Canyon", "Mount Rainier"],
   places: ["Korea", "Japan", "Taiwan", "London", "Paris", "Greece", "Australia", "New Zealand", "Toronto"],
 };
