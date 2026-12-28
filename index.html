@@ -3,43 +3,41 @@
 <head>
 <meta charset="utf-8">
 <title>Nikhil's projects</title>
-<meta name="claude:search" content="A personal portfolio website for a software engineer, told as a scrolling journey. Travelers cross an abstract painted fantasy landscape from dawn to starlight, first past a short about me, then larger projects drawn in points of light, and a list of smaller projects with a GitHub link.">
+<meta name="claude:search" content="A personal portfolio website for a software engineer, told as a scrolling journey. Travelers cross an abstract painted fantasy landscape from dawn to starlight, first past a short about me, then highlight projects drawn in points of light, and a list of additional projects with a GitHub link.">
 <meta name="description" content="Nikhil's software projects, what they do and how they were built.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant:wght@500;600&family=Hanken+Grotesk:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<a class="skip" href="#larger">Skip to projects</a>
-<nav aria-label="Main"><a href="#top">Nikhil</a><a href="#about">About</a><a href="#larger">Larger</a><a href="#smaller">Smaller</a></nav>
+<a class="skip" href="#highlights">Skip to projects</a>
+<nav aria-label="Main"><a href="#top">Nikhil</a></nav>
+<nav id="jump" aria-label="Jump to section"><a href="#top"><span>Intro</span></a><a href="#about"><span>About</span></a><a href="#highlights"><span>Highlights</span></a><a href="#additional"><span>Additional</span></a></nav>
+<button id="next" type="button" aria-label="Next section"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <canvas id="stage" aria-hidden="true"></canvas>
 <main>
   <div class="story" id="story">
     <section class="step" id="top" data-shape="sphere" data-sky="dawn" data-people="1"><div class="pin"><div class="copy">
       <h1>Hi, I'm Nikhil. I build software because it's fun.</h1>
-      <p class="lead">I'm a software engineer who's always learning a different way to put things together, at work and on projects of my own.</p>
+      <p class="lead">I'm a software engineer, and I like learning new ways to build things, both at work and in my own time.</p>
       <p class="contact" data-links></p>
-      <p class="hint">Scroll to come along</p>
+      <p class="hint">Scroll, or use the arrow below</p>
     </div></div></section>
     <section class="step" id="about" data-shape="trail" data-sky="gold" data-people="1"><div class="pin"><div class="copy">
       <h2>A bit more about me</h2>
-      <p class="lead">I work on Microsoft Edge, where I enjoy building features that help the people who use the browser.</p>
-      <p>I studied at UC Santa Cruz, where I wrote a compiler, helped build a distributed data store and spent a weekend making a phone app at CruzHacks.</p>
-      <p>Away from the keyboard, I hike, travel and spend time with my family. The national parks I've visited include <span id="parks"></span>. Farther from home, I've been to <span id="places"></span>.</p>
+      <p class="lead">I work on Microsoft Edge, building features for the people who use the browser.</p>
+      <p>At UC Santa Cruz I wrote a compiler, helped build a distributed database and made a phone app in a weekend at CruzHacks.</p>
+      <p>Outside of work I like to hike, travel and spend time with my family. The national parks I've visited include <span id="parks"></span>. Farther from home, I've been to <span id="places"></span>.</p>
     </div></div></section>
   </div>
-  <section class="after" id="larger" data-shape="slots" data-sky="dusk" data-people="3">
-    <h2 class="rise late">Larger projects</h2><p class="sub rise late">Bigger builds, each made with other people.</p>
+  <section class="after" id="highlights" data-shape="slots" data-sky="dusk" data-people="3">
+    <h2 class="rise late">Highlight projects</h2><p class="sub rise late">Three projects I built with other people.</p>
     <div class="trio" id="large"></div>
   </section>
-  <section class="after" id="smaller" data-shape="slots" data-sky="night2" data-people="1">
-    <div class="head rise late"><div><h2>Smaller projects</h2><p class="sub">One idea at a time, built on my own.</p></div><p><a id="repo">See everything on GitHub</a></p></div>
+  <section class="after" id="additional" data-shape="slots" data-sky="night2" data-people="1">
+    <div class="head rise late"><div><h2>Additional projects</h2><p class="sub">Projects I built on my own.</p></div><p><a id="repo">See everything on GitHub</a></p></div>
     <ul class="list" id="small"></ul>
   </section>
-  <div class="end" id="end" data-shape="sphere" data-sky="sunrise" data-people="1">
-  <div class="hello"><h2>Say hello</h2><p class="contact" data-links></p></div>
-<footer><span>Nikhil, 2026</span><a href="#top">Back to top</a></footer>
-  </div>
 </main>
 <script src="projects.js"></script>
 <script src="scenes.js"></script>

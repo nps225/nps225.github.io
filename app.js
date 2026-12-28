@@ -23,7 +23,7 @@ for (const e of document.querySelectorAll('[data-links]')) e.innerHTML = contact
 
 /* Scroll scenes: each step holds for a moment, then the sky, hills and lights move on to the next. */
 const scenes = [...document.querySelectorAll('[data-sky]')], steps = [...document.querySelectorAll('.step')], copies = steps.map(s => s.querySelector('.copy'));
-const rises = [...document.querySelectorAll('.rise')], arts = [...document.querySelectorAll('.art')], links = [...document.querySelectorAll('nav a')], nav = document.querySelector('nav');
+const rises = [...document.querySelectorAll('.rise')], arts = [...document.querySelectorAll('.art')], links = [...document.querySelectorAll('#jump a')], nav = document.querySelector('nav'), jump = $('jump'), arrow = $('next');
 const cv = $('stage'), cx = cv.getContext('2d');
 // Colours of the lights: plain, warm, blue. Dark enough to read by day, glowing at night.
 const inks = { day: ['#1d3c49', '#b8321f', '#14549c'], night: ['#fbf0d2', '#ffc766', '#8fd2ff'] };
@@ -63,11 +63,25 @@ const draw = time => {
   document.documentElement.style.setProperty('--sky', landscape.css(p.top));
   landscape.paint(cx, p, i + f, scenes.length - 1, t, people, calm, () => lights(i, quiet(A) ? clamp((g - .45) / .55) : g, t, p.night > .5));
 };
+/* The arrow goes to the next section. A section taller than the screen is read a screenful at a time first. */
+const ahead = () => {
+  const end = document.documentElement.scrollHeight - innerHeight;
+  if (scrollY >= end - 4) return 0;
+  // Section tops can fall between pixels, and very short hops are not worth a press.
+  let i = 0; while (i < scenes.length - 1 && scrollY >= tops[i + 1][0] - 4) i++;
+  const [top, height] = tops[i], after = tops[i + 1], bottom = top + height - innerHeight;
+  if (scenes[i].classList.contains('after') && scrollY < bottom - 120) return Math.min(bottom, scrollY + innerHeight * .8);
+  const stop = after ? after[0] : end;
+  return stop > end - 120 ? end : stop;
+};
+arrow.addEventListener('click', () => scrollTo({ top: ahead() }));
 const text = () => {
   const [i, f] = where(), off = still.matches, w = W <= 900 ? .22 : .38;
   copies.forEach((c, n) => { c.style.opacity = off ? 1 : n === i ? 1 - clamp(f / w) : n === i + 1 ? clamp((f - 1 + w) / w) : 0; });
   rises.forEach(e => { const u = off ? 1 : clamp((H * (e.classList.contains('late') ? .78 : .97) - e.getBoundingClientRect().top + (e.shift || 0)) / (H * .22)); e.shift = (1 - u) * 36; e.style.opacity = u; e.style.transform = u < 1 ? `translateY(${e.shift}px)` : 'none'; });
-  nav.classList.toggle('night', !skies[scenes[f > .5 ? i + 1 : i].dataset.sky].day);
+  const dark = !skies[scenes[f > .5 ? i + 1 : i].dataset.sky].day;
+  [nav, jump, arrow].forEach(e => e.classList.toggle('night', dark));
+  const up = !ahead(); arrow.classList.toggle('up', up); arrow.setAttribute('aria-label', up ? 'Back to top' : 'Next section');
   const now = links.filter(l => document.querySelector(l.hash).getBoundingClientRect().top <= H * .5).pop();
   links.forEach(l => l === now ? l.setAttribute('aria-current', 'true') : l.removeAttribute('aria-current'));
 };

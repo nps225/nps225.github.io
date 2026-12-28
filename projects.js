@@ -1,7 +1,7 @@
 // Everything on the site that changes lives in this file.
 //
 // status: "active" | "paused" | "finished"
-// size: "large" | "small" decides which part of the page a project appears in.
+// size: "large" shows under Highlight projects, "small" under Additional projects.
 // Projects appear in the order they are listed here.
 // shape: the drawing made of lights, from shapes.js.
 
@@ -22,13 +22,13 @@ const projects = [
     name: "agent-gate",
     status: "finished",
     year: "2026",
-    line: "Tests how often a hostile web page can hijack an AI agent, and how much a gate made of ordinary code stops.",
+    line: "A security experiment: can text hidden in a web page trick an AI agent into sending your private notes to a stranger?",
     role: "Solo project",
     stack: ["Python", "Ollama", "qwen3-coder:30b"],
     link: "https://github.com/nps225/agent-gate",
     why: "An AI agent that reads web pages can be talked into things by text hidden in those pages. I wanted a number for how often that happens.",
     how: "A local model gets three tools: read a page, read private notes, send a message. The gate checks every call against three fixed rules before it runs. It never takes instructions from the page or the model.",
-    result: "Without the gate, 12 of 15 attacks leaked the secret. With it, none did.",
+    result: "In my tests the secret leaked in 12 of 15 attacks, and in none once ordinary code checked each action first.",
     learned: "A page can persuade a model, but it can't persuade ordinary code. The test is small: one model, and attacks that weren't written to beat this gate.",
   },
   {
@@ -38,7 +38,7 @@ const projects = [
     name: "This website",
     status: "active",
     year: "2026",
-    line: "The page you're on: a walk through my work, painted in code.",
+    line: "This portfolio. The landscape and drawings are made in code, using plain HTML, CSS and JavaScript.",
     role: "Solo project",
     stack: ["HTML", "CSS", "JavaScript"],
     link: "",
@@ -53,12 +53,12 @@ const projects = [
     name: "Distributed key-value store",
     status: "finished",
     year: "2019",
-    line: "A store that spreads its data over several servers and keeps copies in step.",
+    line: "A database spread across several servers that keeps their copies of the data in step.",
     role: "Team of three, for a distributed systems course",
     stack: ["Python", "Flask", "Docker"],
     link: "https://github.com/nps225/Distributed-Key-Value-Store",
     why: "One server can fail or fill up. The course project was to share keys across many and stay consistent.",
-    how: "I worked on resharding when servers join or leave, key counts, partitions, replication and the gossip protocol that passes updates between copies. Teammates covered vector clocks and causal reads.",
+    how: "I worked on moving data when servers join or leave, replication, network partitions and the gossip protocol that shares updates between servers.",
     learned: "",
   },
   {
@@ -68,12 +68,12 @@ const projects = [
     name: "oc compiler",
     status: "finished",
     year: "2019",
-    line: "A compiler for a small C-like language, built in five stages from scanner to code output.",
+    line: "A compiler for oc, a small language similar to C.",
     role: "Pair programmed, for a compilers course",
     stack: ["C++", "Flex", "Bison"],
     link: "https://github.com/nps225/oc-compiler-design",
     why: "The compilers course at UC Santa Cruz builds one compiler over a quarter.",
-    how: "Each assignment added a stage: string table, scanner, parser, symbols and type checks, then intermediate code. Sample programs such as eight queens and Towers of Hanoi served as tests.",
+    how: "My partner and I added one stage at a time: scanner, parser, type checking and then intermediate code.",
     learned: "",
   },
   {
@@ -83,12 +83,12 @@ const projects = [
     name: "311 Santa Cruz",
     status: "finished",
     year: "2019",
-    line: "A phone app for reporting potholes, broken streetlights and other city problems.",
+    line: "A phone app for Santa Cruz residents to report potholes, broken streetlights and other city problems.",
     role: "Hackathon team, CruzHacks 2019",
     stack: ["React Native", "Node.js", "Express", "Cassandra"],
     link: "https://github.com/jamesngo/ThreeOneOne",
     why: "Residents could send the city a request with a photo and a location, then follow what happened to it.",
-    how: "We had about 72 hours. I worked mainly on the Node backend: its routes, its tables and how requests are stored.",
+    how: "We built it in about 72 hours at CruzHacks. I mainly wrote the Node.js backend: its routes, database tables and request storage.",
     learned: "",
   },
   {
@@ -98,7 +98,7 @@ const projects = [
     name: "Shamir's secret sharing",
     status: "finished",
     year: "2019",
-    line: "Splits a secret into pieces so that only enough of them together can bring it back.",
+    line: "Splits a secret into pieces that only reveal it when enough of them are combined.",
     role: "Solo coursework",
     stack: ["Python"],
     link: "https://github.com/nps225/shamir-s-secret-sharing",
@@ -113,7 +113,7 @@ const projects = [
     name: "Huffman compression",
     status: "finished",
     year: "2019",
-    line: "Shrinks files by giving the most common characters the shortest codes.",
+    line: "Compresses files by giving the most common characters the shortest codes.",
     role: "Solo coursework",
     stack: ["Python"],
     link: "https://github.com/nps225/phuffman-compression",
